@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="mb-8">
+    <h2 class="text-2xl font-bold text-white mb-2">Modules</h2>
+    <p class="text-slate-400">Select a lab module to interact with the system.</p>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <!-- Lab 1 -->
+    <a href="/q1" class="group block relative p-6 bg-slate-800 rounded-xl border border-slate-700 hover:border-blue-500 transition-all duration-300 ease-in-out transform hover:-translate-y-1 shadow-lg hover:shadow-blue-500/20 overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-400 to-blue-600 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+        <div class="text-3xl mb-4 text-blue-400">📝</div>
+        <div class="text-xs font-bold tracking-wider text-blue-500 mb-1">LAB 1</div>
+        <h3 class="text-lg font-semibold text-white mb-2">Student Registration</h3>
+        <p class="text-sm text-slate-400">Register students and evaluate grades with conditional logic.</p>
+    </a>
+
+    <!-- Lab 2 -->
+    <a href="/q2" class="group block relative p-6 bg-slate-800 rounded-xl border border-slate-700 hover:border-purple-500 transition-all duration-300 ease-in-out transform hover:-translate-y-1 shadow-lg hover:shadow-purple-500/20 overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-purple-400 to-purple-600 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+        <div class="text-3xl mb-4 text-purple-400">📚</div>
+        <div class="text-xs font-bold tracking-wider text-purple-500 mb-1">LAB 2</div>
+        <h3 class="text-lg font-semibold text-white mb-2">Course Enrollment</h3>
+        <p class="text-sm text-slate-400">Manage course enrollments with loops and validations.</p>
+    </a>
+
+    <!-- Lab 3 -->
+    <a href="/q3" class="group block relative p-6 bg-slate-800 rounded-xl border border-slate-700 hover:border-emerald-500 transition-all duration-300 ease-in-out transform hover:-translate-y-1 shadow-lg hover:shadow-emerald-500/20 overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-emerald-400 to-emerald-600 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+        <div class="text-3xl mb-4 text-emerald-400">🗂️</div>
+        <div class="text-xs font-bold tracking-wider text-emerald-500 mb-1">LAB 3</div>
+        <h3 class="text-lg font-semibold text-white mb-2">Student Records</h3>
+        <p class="text-sm text-slate-400">Manage records using lists, dicts, and sets for event analysis.</p>
+    </a>
+
+    <!-- Lab 4 -->
+    <a href="/q4" class="group block relative p-6 bg-slate-800 rounded-xl border border-slate-700 hover:border-teal-500 transition-all duration-300 ease-in-out transform hover:-translate-y-1 shadow-lg hover:shadow-teal-500/20 overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-teal-400 to-teal-600 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+        <div class="text-3xl mb-4 text-teal-400">🔍</div>
+        <div class="text-xs font-bold tracking-wider text-teal-500 mb-1">LAB 4</div>
+        <h3 class="text-lg font-semibold text-white mb-2">Search & Sort</h3>
+        <p class="text-sm text-slate-400">Bubble sort, selection sort, linear, and binary search.</p>
+    </a>
+
+    <!-- Lab 5 -->
+    <a href="/q5" class="group block relative p-6 bg-slate-800 rounded-xl border border-slate-700 hover:border-amber-500 transition-all duration-300 ease-in-out transform hover:-translate-y-1 shadow-lg hover:shadow-amber-500/20 overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-amber-400 to-amber-600 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+        <div class="text-3xl mb-4 text-amber-400">💰</div>
+        <div class="text-xs font-bold tracking-wider text-amber-500 mb-1">LAB 5</div>
+        <h3 class="text-lg font-semibold text-white mb-2">Fee Calculator</h3>
+        <p class="text-sm text-slate-400">Calculate total fees using functions with optional parameters.</p>
+    </a>
+
+    <!-- Lab 6 -->
+    <a href="/q6" class="group block relative p-6 bg-slate-800 rounded-xl border border-slate-700 hover:border-red-500 transition-all duration-300 ease-in-out transform hover:-translate-y-1 shadow-lg hover:shadow-red-500/20 overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-red-400 to-red-600 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+        <div class="text-3xl mb-4 text-red-400">📁</div>
+        <div class="text-xs font-bold tracking-wider text-red-500 mb-1">LAB 6</div>
+        <h3 class="text-lg font-semibold text-white mb-2">File Manager</h3>
+        <p class="text-sm text-slate-400">Write, read, and generate reports from text files.</p>
+    </a>
+
+    <!-- Lab 7 -->
+    <a href="/q7" class="group block relative p-6 bg-slate-800 rounded-xl border border-slate-700 hover:border-indigo-500 transition-all duration-300 ease-in-out transform hover:-translate-y-1 shadow-lg hover:shadow-indigo-500/20 overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-indigo-400 to-indigo-600 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+        <div class="text-3xl mb-4 text-indigo-400">🗄️</div>
+        <div class="text-xs font-bold tracking-wider text-indigo-500 mb-1">LAB 7</div>
+        <h3 class="text-lg font-semibold text-white mb-2">Directory Scanner</h3>
+        <p class="text-sm text-slate-400">Scan directories with custom exception handling.</p>
+    </a>
+
+    <!-- Lab 8 -->
+    <a href="/q8" class="group block relative p-6 bg-slate-800 rounded-xl border border-slate-700 hover:border-pink-500 transition-all duration-300 ease-in-out transform hover:-translate-y-1 shadow-lg hover:shadow-pink-500/20 overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-pink-400 to-pink-600 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+        <div class="text-3xl mb-4 text-pink-400">📊</div>
+        <div class="text-xs font-bold tracking-wider text-pink-500 mb-1">LAB 8</div>
+        <h3 class="text-lg font-semibold text-white mb-2">Performance Analytics</h3>
+        <p class="text-sm text-slate-400">Analyze data using Pandas, NumPy & Matplotlib.</p>
+    </a>
+</div>
+{% endblock %}

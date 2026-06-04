@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="mb-8 flex items-center gap-3">
+    <div class="text-4xl text-indigo-500">🗄️</div>
+    <div>
+        <h2 class="text-3xl font-bold text-white">Directory Scanner</h2>
+        <p class="text-slate-400">Lab 7 · Scan directories with exception handling for missing folders</p>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <div class="lg:col-span-1">
+        <div class="bg-slate-800 border border-slate-700 rounded-xl p-6 shadow-xl">
+            <h3 class="text-xl font-semibold text-white mb-4 border-b border-slate-700 pb-2">Scanner Config</h3>
+            
+            <form method="POST" action="/q7" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-slate-400 mb-1">Directory Path</label>
+                    <input type="text" name="path" placeholder="Leave empty for demo 'Projects' dir"
+                        class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2 text-white focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors">
+                    <p class="text-xs text-slate-500 mt-2">A demo directory structure will be created automatically if you leave this blank.</p>
+                </div>
+                
+                <button type="submit" 
+                    class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-2 px-4 rounded-lg transition duration-200 ease-in-out transform hover:-translate-y-0.5 shadow-lg shadow-indigo-500/30">
+                    Scan Directory
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="lg:col-span-2">
+        <div class="bg-slate-800 border border-slate-700 rounded-xl p-6 shadow-xl min-h-[400px]">
+            <h3 class="text-xl font-semibold text-white mb-4 border-b border-slate-700 pb-2 flex items-center gap-2">
+                <span>Output Console</span>
+                <span class="text-xs bg-slate-700 px-2 py-1 rounded text-slate-300 font-mono">os.walk()</span>
+            </h3>
+            
+            {% if scan_output %}
+                <div class="bg-[#0d1117] border border-slate-700 rounded-lg p-4 font-mono text-sm overflow-x-auto shadow-inner">
+                    {% for line in scan_output %}
+                        {% if 'Error' in line or 'Custom Error' in line %}
+                            <div class="text-red-400 font-bold whitespace-pre">{{ line }}</div>
+                        {% elif line.endswith('/') %}
+                            <div class="text-indigo-400 font-bold whitespace-pre">{{ line }}</div>
+                        {% elif 'Scanning directory' in line %}
+                            <div class="text-emerald-400 font-bold mb-2 whitespace-pre">{{ line }}</div>
+                        {% else %}
+                            <div class="text-slate-300 whitespace-pre">{{ line }}</div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="h-full flex flex-col items-center justify-center text-slate-500 py-12">
+                    <div class="text-4xl mb-4">⌨️</div>
+                    <p>Run a scan to see the directory tree output here.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="mb-8 flex items-center gap-3">
+    <div class="text-4xl text-amber-500">💰</div>
+    <div>
+        <h2 class="text-3xl font-bold text-white">Fee Calculator</h2>
+        <p class="text-slate-400">Lab 5 · Calculate fees using functions with optional parameters</p>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <div class="bg-slate-800 border border-slate-700 rounded-xl p-6 shadow-xl">
+        <h3 class="text-xl font-semibold text-white mb-4 border-b border-slate-700 pb-2">Fee Parameters</h3>
+        
+        <form method="POST" action="/q5" class="space-y-6">
+            <div>
+                <label class="block text-sm font-medium text-slate-300 mb-1">
+                    Tuition Fee <span class="text-amber-500">*</span>
+                </label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-500 font-mono">$</span>
+                    <input type="number" name="tuition_fee" required min="0" step="0.01" value="50000"
+                        class="w-full bg-slate-900 border border-slate-700 rounded-lg pl-8 pr-4 py-2 text-white focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-colors">
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-700 pt-4">
+                <p class="text-xs text-slate-400 uppercase tracking-wider mb-4">Optional Parameters</p>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-400 mb-1">Hostel Fee</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-500 font-mono">$</span>
+                            <input type="number" name="hostel_fee" min="0" step="0.01" placeholder="Leave empty for 0"
+                                class="w-full bg-slate-900 border border-slate-700 rounded-lg pl-8 pr-4 py-2 text-white focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-colors">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-slate-400 mb-1">Transportation Fee</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-500 font-mono">$</span>
+                            <input type="number" name="transportation_fee" min="0" step="0.01" placeholder="Leave empty for 0"
+                                class="w-full bg-slate-900 border border-slate-700 rounded-lg pl-8 pr-4 py-2 text-white focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-colors">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button type="submit" 
+                class="w-full bg-amber-600 hover:bg-amber-500 text-white font-semibold py-3 px-4 rounded-lg transition duration-200 ease-in-out transform hover:-translate-y-0.5 shadow-lg shadow-amber-500/30">
+                Calculate Total Fee
+            </button>
+        </form>
+    </div>
+
+    {% if result %}
+    <div class="bg-slate-800 border border-amber-500/30 rounded-xl p-6 shadow-xl relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-amber-500/10 rounded-bl-full -mr-8 -mt-8"></div>
+        
+        <h3 class="text-xl font-semibold text-white mb-6 border-b border-slate-700 pb-2 relative z-10">Invoice Summary</h3>
+        
+        {% if result.error %}
+            <div class="bg-red-500/10 border border-red-500/50 text-red-400 p-4 rounded-lg">
+                {{ result.error }}
+            </div>
+        {% else %}
+            <div class="space-y-3 font-mono text-sm relative z-10">
+                <div class="flex justify-between items-center text-slate-300">
+                    <span>Tuition Fee</span>
+                    <span>${{ "%.2f"|format(result.tuition) }}</span>
+                </div>
+                
+                {% if result.hostel > 0 %}
+                <div class="flex justify-between items-center text-slate-300">
+                    <span>Hostel Fee</span>
+                    <span>${{ "%.2f"|format(result.hostel) }}</span>
+                </div>
+                {% endif %}
+                
+                {% if result.transport > 0 %}
+                <div class="flex justify-between items-center text-slate-300">
+                    <span>Transportation Fee</span>
+                    <span>${{ "%.2f"|format(result.transport) }}</span>
+                </div>
+                {% endif %}
+                
+                <div class="my-4 border-t border-slate-700 border-dashed"></div>
+                
+                <div class="flex justify-between items-center text-lg">
+                    <span class="text-white font-bold">Total Fee</span>
+                    <span class="text-amber-400 font-bold bg-amber-400/10 px-3 py-1 rounded">
+                        ${{ "%.2f"|format(result.total) }}
+                    </span>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

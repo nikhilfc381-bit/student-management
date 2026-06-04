@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="mb-8 flex items-center gap-3">
+    <div class="text-4xl text-purple-500">📚</div>
+    <div>
+        <h2 class="text-3xl font-bold text-white">Course Enrollment</h2>
+        <p class="text-slate-400">Lab 2 · Manage course enrollments with loops and validations</p>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <div class="bg-slate-800 border border-slate-700 rounded-xl p-6 shadow-xl">
+        <div class="flex justify-between items-center mb-4 border-b border-slate-700 pb-2">
+            <h3 class="text-xl font-semibold text-white">Add Courses (Max 5)</h3>
+            <span class="text-xs text-purple-400 bg-purple-400/10 px-2 py-1 rounded">Enter "done" as name to finish early</span>
+        </div>
+        
+        <form method="POST" action="/q2" class="space-y-4">
+            <!-- Simulated multiple inputs -->
+            {% for i in range(5) %}
+            <div class="flex gap-4">
+                <div class="flex-grow">
+                    <label class="block text-xs font-medium text-slate-500 mb-1">Course Name {{ i+1 }}</label>
+                    <input type="text" name="course_name[]" placeholder="e.g. Mathematics"
+                        class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-colors">
+                </div>
+                <div class="w-24">
+                    <label class="block text-xs font-medium text-slate-500 mb-1">Credits</label>
+                    <input type="text" name="credit[]" placeholder="e.g. 4"
+                        class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-colors">
+                </div>
+            </div>
+            {% endfor %}
+            
+            <button type="submit" 
+                class="w-full bg-purple-600 hover:bg-purple-500 text-white font-semibold py-2 px-4 rounded-lg transition duration-200 ease-in-out transform hover:-translate-y-0.5 shadow-lg shadow-purple-500/30 mt-4">
+                Process Enrollment
+            </button>
+        </form>
+    </div>
+
+    <div>
+        {% if error_logs %}
+        <div class="bg-slate-800 border border-slate-700 rounded-xl p-6 shadow-xl mb-6">
+            <h3 class="text-lg font-semibold text-amber-500 mb-3 flex items-center gap-2">
+                <span>⚠️</span> Processing Logs
+            </h3>
+            <div class="bg-slate-900 rounded p-4 font-mono text-sm text-slate-300 space-y-1">
+                {% for log in error_logs %}
+                <div>{{ log }}</div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        {% if courses is defined %}
+        <div class="bg-slate-800 border border-slate-700 rounded-xl p-6 shadow-xl">
+            <h3 class="text-xl font-semibold text-white mb-4 border-b border-slate-700 pb-2">Enrollment Report</h3>
+            
+            {% if courses %}
+                <table class="min-w-full text-left text-sm font-light">
+                    <thead class="border-b border-slate-700 font-medium text-slate-400">
+                        <tr>
+                            <th scope="col" class="px-6 py-3">Course</th>
+                            <th scope="col" class="px-6 py-3">Credits</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for course in courses %}
+                        <tr class="border-b border-slate-700/50 hover:bg-slate-750 transition-colors">
+                            <td class="whitespace-nowrap px-6 py-3 font-medium text-white">{{ course.name }}</td>
+                            <td class="whitespace-nowrap px-6 py-3 text-purple-400 font-mono">{{ course.credits }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                    <tfoot class="bg-slate-900/50">
+                        <tr>
+                            <td class="px-6 py-3 font-semibold text-slate-300">Total Courses Enrolled:</td>
+                            <td class="px-6 py-3 font-bold text-white font-mono">{{ courses|length }}</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            {% else %}
+                <p class="text-slate-400 italic text-center py-4">No valid courses enrolled.</p>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="mb-8 flex items-center gap-3">
+    <div class="text-4xl text-teal-500">🔍</div>
+    <div>
+        <h2 class="text-3xl font-bold text-white">Search & Sort</h2>
+        <p class="text-slate-400">Lab 4 · Algorithms for organizing and finding Student IDs</p>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <div class="space-y-6">
+        <!-- Sorting Display -->
+        <div class="bg-slate-800 border border-slate-700 rounded-xl p-6 shadow-xl">
+            <h3 class="text-xl font-semibold text-white mb-4 border-b border-slate-700 pb-2">Sorting Algorithms</h3>
+            
+            <div class="space-y-4">
+                <div>
+                    <h4 class="text-sm font-medium text-slate-400 mb-2">Original IDs</h4>
+                    <div class="flex gap-2">
+                        {% for id in original %}
+                        <span class="w-12 h-10 flex items-center justify-center bg-slate-900 border border-slate-700 rounded text-slate-300 font-mono">{{ id }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-sm font-medium text-slate-400 mb-2 flex items-center gap-2">
+                        <span>Bubble Sort Result</span>
+                        <span class="w-2 h-2 rounded-full bg-teal-500"></span>
+                    </h4>
+                    <div class="flex gap-2">
+                        {% for id in bubble %}
+                        <span class="w-12 h-10 flex items-center justify-center bg-teal-900/30 border border-teal-500/50 rounded text-teal-400 font-mono font-bold">{{ id }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-sm font-medium text-slate-400 mb-2 flex items-center gap-2">
+                        <span>Selection Sort Result</span>
+                        <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                    </h4>
+                    <div class="flex gap-2">
+                        {% for id in selection %}
+                        <span class="w-12 h-10 flex items-center justify-center bg-blue-900/30 border border-blue-500/50 rounded text-blue-400 font-mono font-bold">{{ id }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <div class="bg-slate-800 border border-slate-700 rounded-xl p-6 shadow-xl mb-6">
+            <h3 class="text-xl font-semibold text-white mb-4 border-b border-slate-700 pb-2">Search Tool</h3>
+            
+            <form method="POST" action="/q4" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-slate-400 mb-1">Target Student ID</label>
+                    <input type="number" name="target" required placeholder="e.g. 108"
+                        class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2 text-white focus:border-teal-500 focus:ring-1 focus:ring-teal-500 transition-colors">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-slate-400 mb-2">Algorithm</label>
+                    <div class="flex gap-4">
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="radio" name="search_type" value="linear" checked class="text-teal-500 focus:ring-teal-500 bg-slate-900 border-slate-700">
+                            <span class="text-slate-300">Linear Search</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="radio" name="search_type" value="binary" class="text-teal-500 focus:ring-teal-500 bg-slate-900 border-slate-700">
+                            <span class="text-slate-300">Binary Search</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <button type="submit" 
+                    class="w-full bg-teal-600 hover:bg-teal-500 text-white font-semibold py-2 px-4 rounded-lg transition duration-200 ease-in-out transform hover:-translate-y-0.5 shadow-lg shadow-teal-500/30">
+                    Search
+                </button>
+            </form>
+        </div>
+
+        {% if search_result %}
+        <div class="bg-slate-800 border border-slate-700 rounded-xl p-6 shadow-xl">
+            <h3 class="text-lg font-semibold text-white mb-3">Result for ID {{ search_result.target }}</h3>
+            
+            {% if search_result.found_index != -1 %}
+                <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-lg p-4 text-center">
+                    <p class="text-emerald-400 text-lg">
+                        {{ search_result.type|title }} Search: ID <strong>{{ search_result.target }}</strong> found at index <span class="font-mono text-xl">{{ search_result.found_index }}</span>
+                    </p>
+                </div>
+            {% else %}
+                <div class="bg-red-500/10 border border-red-500/30 rounded-lg p-4 text-center">
+                    <p class="text-red-400 text-lg">
+                        {{ search_result.type|title }} Search: ID <strong>{{ search_result.target }}</strong> not found
+                    </p>
+                </div>
+            {% endif %}
+            
+            <div class="mt-4 pt-4 border-t border-slate-700/50">
+                <p class="text-xs text-slate-500 mb-2">Array used for search:</p>
+                <div class="flex flex-wrap gap-1">
+                    {% for id in search_result.array_used %}
+                        {% if loop.index0 == search_result.found_index %}
+                        <span class="px-2 py-1 bg-emerald-500 text-white rounded font-mono text-xs">{{ id }}</span>
+                        {% else %}
+                        <span class="px-2 py-1 bg-slate-900 border border-slate-700 text-slate-400 rounded font-mono text-xs">{{ id }}</span>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

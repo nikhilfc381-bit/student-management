@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="mb-8 flex items-center gap-3">
+    <div class="text-4xl text-pink-500">📊</div>
+    <div>
+        <h2 class="text-3xl font-bold text-white">Performance Analytics</h2>
+        <p class="text-slate-400">Lab 8 · Analyze student assessment data using Pandas, NumPy & Matplotlib</p>
+    </div>
+</div>
+
+{% if error %}
+<div class="bg-red-500/10 border border-red-500/50 text-red-400 p-4 rounded-lg mb-8">
+    {{ error }}
+</div>
+{% else %}
+<div class="space-y-8">
+    <!-- Top Performers & NumPy Stats -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Top Performers (Pandas loc/idxmax) -->
+        <div class="lg:col-span-1 space-y-4">
+            <h3 class="text-xl font-semibold text-white border-b border-slate-700 pb-2">Top Performers</h3>
+            
+            <div class="bg-slate-800 border border-slate-700 rounded-xl p-4 shadow-xl flex items-center justify-between">
+                <div>
+                    <div class="text-xs text-slate-400 uppercase tracking-wider mb-1">Highest Total Score</div>
+                    <div class="text-lg font-bold text-white">{{ analysis.top.math }}</div>
+                </div>
+                <div class="text-3xl text-blue-500 opacity-50">🏆</div>
+            </div>
+            
+            <div class="bg-slate-800 border border-slate-700 rounded-xl p-4 shadow-xl flex items-center justify-between">
+                <div>
+                    <div class="text-xs text-slate-400 uppercase tracking-wider mb-1">Highest Average</div>
+                    <div class="text-lg font-bold text-white">{{ analysis.top.science }}</div>
+                </div>
+                <div class="text-3xl text-emerald-500 opacity-50">📈</div>
+            </div>
+        </div>
+
+        <!-- NumPy Stats -->
+        <div class="lg:col-span-2">
+            <div class="bg-slate-800 border border-slate-700 rounded-xl p-6 shadow-xl h-full">
+                <h3 class="text-xl font-semibold text-white mb-4 border-b border-slate-700 pb-2 flex items-center justify-between">
+                    <span>NumPy Analysis</span>
+                    <span class="text-xs bg-pink-500/10 text-pink-400 px-2 py-1 rounded">np.mean(), np.median(), np.std()</span>
+                </h3>
+                
+                <div class="overflow-x-auto">
+                    <table class="min-w-full text-left text-sm font-light">
+                        <thead class="border-b border-slate-700 font-medium text-slate-400">
+                            <tr>
+                                <th scope="col" class="px-6 py-3">Metric</th>
+                                <th scope="col" class="px-6 py-3 text-blue-400">Total Score</th>
+                                <th scope="col" class="px-6 py-3 text-emerald-400">Average Score</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-slate-700/50 hover:bg-slate-750 transition-colors">
+                                <td class="px-6 py-4 font-semibold text-white">Mean</td>
+                                <td class="px-6 py-4 font-mono text-slate-300">{{ "%.2f"|format(analysis.numpy.mean[0]) }}</td>
+                                <td class="px-6 py-4 font-mono text-slate-300">{{ "%.2f"|format(analysis.numpy.mean[1]) }}</td>
+                            </tr>
+                            <tr class="border-b border-slate-700/50 hover:bg-slate-750 transition-colors">
+                                <td class="px-6 py-4 font-semibold text-white">Median</td>
+                                <td class="px-6 py-4 font-mono text-slate-300">{{ "%.2f"|format(analysis.numpy.median[0]) }}</td>
+                                <td class="px-6 py-4 font-mono text-slate-300">{{ "%.2f"|format(analysis.numpy.median[1]) }}</td>
+                            </tr>
+                            <tr class="hover:bg-slate-750 transition-colors">
+                                <td class="px-6 py-4 font-semibold text-white">Standard Deviation</td>
+                                <td class="px-6 py-4 font-mono text-slate-300">{{ "%.2f"|format(analysis.numpy.std[0]) }}</td>
+                                <td class="px-6 py-4 font-mono text-slate-300">{{ "%.2f"|format(analysis.numpy.std[1]) }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Matplotlib Visualizations -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div class="bg-slate-800 border border-slate-700 rounded-xl p-6 shadow-xl">
+            <h3 class="text-xl font-semibold text-white mb-4 border-b border-slate-700 pb-2 flex justify-between items-center">
+                <span>Campus Averages</span>
+                <span class="text-xs bg-slate-700 text-slate-300 px-2 py-1 rounded">Matplotlib Bar Chart</span>
+            </h3>
+            <div class="flex justify-center bg-slate-900 rounded-lg p-4">
+                <img src="{{ charts.average }}" alt="Campus Averages Chart" class="max-w-full h-auto">
+            </div>
+        </div>
+        
+        <div class="bg-slate-800 border border-slate-700 rounded-xl p-6 shadow-xl">
+            <h3 class="text-xl font-semibold text-white mb-4 border-b border-slate-700 pb-2 flex justify-between items-center">
+                <span>Student Performance (Average)</span>
+                <span class="text-xs bg-slate-700 text-slate-300 px-2 py-1 rounded">Pandas Plot</span>
+            </h3>
+            <div class="flex justify-center bg-slate-900 rounded-lg p-4">
+                <img src="{{ charts.comparison }}" alt="Student Performance Comparison Chart" class="max-w-full h-auto">
+            </div>
+        </div>
+    </div>
+
+    <!-- Pandas Raw & Summary Tables -->
+    <div class="grid grid-cols-1 gap-8">
+        <div class="bg-slate-800 border border-slate-700 rounded-xl p-6 shadow-xl">
+            <h3 class="text-xl font-semibold text-white mb-4 border-b border-slate-700 pb-2 flex items-center gap-2">
+                <span>Assessment DataFrames</span>
+                <span class="text-xs bg-pink-500/10 text-pink-400 px-2 py-1 rounded">df.head() & df.describe()</span>
+            </h3>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div>
+                    <h4 class="text-sm font-semibold text-slate-400 mb-2 uppercase tracking-wider">Raw Data (Head)</h4>
+                    <div class="bg-slate-900 rounded-lg p-4 overflow-x-auto border border-slate-700 [&>table]:w-full [&>table>thead>tr>th]:px-4 [&>table>thead>tr>th]:py-2 [&>table>thead>tr]:border-b [&>table>thead>tr]:border-slate-700 [&>table>tbody>tr>td]:px-4 [&>table>tbody>tr>td]:py-2 [&>table>tbody>tr]:border-b [&>table>tbody>tr]:border-slate-800">
+                        {{ tables.raw | safe }}
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-sm font-semibold text-slate-400 mb-2 uppercase tracking-wider">Statistical Summary</h4>
+                    <div class="bg-slate-900 rounded-lg p-4 overflow-x-auto border border-slate-700 [&>table]:w-full [&>table>thead>tr>th]:px-4 [&>table>thead>tr>th]:py-2 [&>table>thead>tr]:border-b [&>table>thead>tr]:border-slate-700 [&>table>tbody>tr>td]:px-4 [&>table>tbody>tr>td]:py-2 [&>table>tbody>tr]:border-b [&>table>tbody>tr]:border-slate-800">
+                        {{ tables.summary | safe }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

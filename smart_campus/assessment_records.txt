@@ -1,0 +1,2 @@
+Name,CourseCode,Subj1Name,Subj1Score,Subj2Name,Subj2Score,Subj3Name,Subj3Score,Total,Average,Assessment
+kishan,202,Math,100.0,phy,67.0,chem,88.0,255.0,85.00,Very Good
